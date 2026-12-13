@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_logistic_goods_info1",
+  "source_file": "建模主程序1.1.sas",
+  "source_blob_sha": "28adc9ff98f254692bd0834dd7c96db1c8e784d0",
+  "source_commit": "cbc977a90cfc2b023d48a22432085071321a826f",
+  "notes": "Fits the class-coded logistic scorecard model with GOODS_INFO1 (first PROC LOGISTIC of the file) on mock data standing in for chlg2.jn_chlg2_train; the INMODEL scoring steps are not included."
+}

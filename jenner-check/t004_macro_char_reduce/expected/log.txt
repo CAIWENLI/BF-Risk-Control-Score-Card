@@ -1,0 +1,154 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-ins for the wilson library: one text variable (CITY) with 4 values and a 0/1 target */
+5          libname wilson '.';
+NOTE: Library WILSON assigned path=..
+6
+7          data wilson.SCO_char_pre_clus;
+8            length GROUP_TYPE $60 testname $40;
+9            do i = 1 to 96;
+10             GROUP_TYPE = 'CITY';
+11             k = mod(i, 4) + 1;
+12             testname = scan('Beijing Shanghai Chengdu Wuhan', k, ' ');
+13             def = (mod(i * 13, 10) < 2 * k);
+14             output;
+15           end;
+16           drop i k;
+17         run;
+
+NOTE: The data set WILSON.SCO_CHAR_PRE_CLUS has 96 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         /* arguments the char_reduce macro takes, supplied as global macro variables */
+20         %let in_data   = wilson.SCO_char_pre_clus;
+21         %let y_char    = def;
+22         %let re_char   = testname;
+23         %let re_char1  = 'CITY';
+24         %let num_char  = 3;
+25
+26
+27         proc sql;
+28         create table in_data as
+29         select *
+30         from &in_data.
+31         where GROUP_TYPE=&re_char1.;
+32         quit;
+NOTE: Table WORK.IN_DATA created, with 96 rows and 3 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+33         /*��һ������ȡ���ݼ����ı���������ֵ��Ƶ��*/
+34         proc means data=in_data noprint nway;
+35            class &re_char.;
+36            var &y_char.;
+37            output out=level mean=prop;
+38         run;
+NOTE: The data set WORK.LEVEL has 4 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         /*proc print data=level;run;*/
+41
+42         /*�ڶ��� */
+43         ods listing close;
+44         ods output clusterhistory=cluster;
+45
+46         /*����ward��С���*/
+47         proc cluster data=level method=ward
+48              outtree=fortree;
+49            freq _freq_;
+50            var prop; /*�˴�Ϊ����ı���*/
+51            id &re_char.; /*�˴�Ϊ���������չʾ���ֶ�*/
+52         run;
+NOTE: PROC CLUSTER: 1 variables clustered using Ward method
+NOTE: PROCEDURE CLUSTER used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.14 seconds
+      
+
+53
+54         ods listing;
+55
+56         /*proc print data=cluster;*/
+57         /*run;*/
+58
+59         /*�������飬��Ҫ����re_char�������ͱ����Ƿ���������Բ���
+60         K^2 = n (ad - bc) ^ 2 / [(a+b)(c+d)(a+c)(b+d)] ����n=a+b+c+dΪ��������
+61         K^2��ֵԽ��˵����XY�й�ϵ�������Ŀ�����Խ��
+62         */
+63
+64         proc freq data=in_data noprint;
+65            tables &re_char.* &y_char. / chisq;
+66            output out=chi(keep=_pchi_) chisq;
+67         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         /*proc print data=chi;run;*/
+70
+71         data cutoff;
+72            if _n_ = 1 then set chi;
+73            set cluster;
+74            chisquare=_pchi_*rsquared;
+75            degfree=numberofclusters-1;
+76            logpvalue=logsdf('CHISQ',chisquare,degfree); /*logsdf�������溯���Ķ���ֵ*/
+77         run;
+NOTE: Variable rsquared is uninitialized.
+NOTE: Invalid argument to function LOGSDF('CHISQ',.,0) at line 76 column 14.
+_PCHI_=20.869565217 NumberOfClusters=1 Idj1=CL3 Idj2=CL2 FREQ=96 SPRSQ=0.8 RSQ=0 Distance=2.8867513459 chisquare=.
+rsquared=. degfree=0 logpvalue=. _ERROR_=1 _N_=3
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      3 at 74:20
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 76:14
+
+NOTE: There were 3 observations read from the data set WORK.CLUSTER.
+NOTE: There were 1 observations read from the data set WORK.CHI.
+NOTE: The data set WORK.CUTOFF has 3 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+78
+79         /*ͨ��ȡlogpvalue����Сֵ���ж�ѡ��ģ��*/
+80
+81         /*proc plot data=cutoff;*/
+82         /*   plot logpvalue*numberofclusters/vpos= 30;*/
+83         /*run; quit;*/
+84
+85         /*proc sql;*/
+86         /*   select NumberOfClusters into :ncl*/
+87         /*   from cutoff*/
+88         /*   having logpvalue=min(logpvalue);*/
+89         /*quit;*/
+90         /**/
+91         /*%put &ncl;*/
+92
+93         proc tree data=fortree h=rsq
+94                   nclusters=&num_char. out=clus;
+95            id &re_char.;
+96         run;
+NOTE: PROCEDURE TREE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

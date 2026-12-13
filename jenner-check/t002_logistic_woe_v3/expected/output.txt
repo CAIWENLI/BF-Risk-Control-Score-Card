@@ -1,0 +1,151 @@
+                                                   The Jenner System               06:59 Sunday, December 13, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                 
+
+                                   Data Set                   CHLG2.JN_CHLG2_TRAIN_V3
+                                   Response Variable          def_fpd30              
+                                   Number of Response Levels  2                      
+                                   Model                      binary logit           
+                                   Optimization Technique     Fisher's scoring       
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                   Response Profile             
+                                         Probability modeled is def_fpd30='1'   
+
+                                       Ordered Value  def_fpd30  Total Frequency
+                                       -------------  ---------  ---------------
+                                                   1  1                       15
+                                                   2  0                       75
+
+                              Descriptive Statistics for Continuous Explanatory Variables             
+
+                  Variable               def_fpd30       Mean  Standard Deviation    Minimum   Maximum
+                  ---------------------  ---------  ---------  ------------------  ---------  --------
+                  woe_inner_code         1          -0.314800            0.484601  -0.819000  0.615000
+                                         0           0.066347            0.590434  -1.000000  0.992000
+                                         Total       0.002822            0.589238  -1.000000  0.992000
+                  woe_is_dd              1           0.205267            0.529286  -0.709000  0.895000
+                                         0           0.110747            0.594940  -0.993000  0.994000
+                                         Total       0.126500            0.582770  -0.993000  0.994000
+                  woe_amount_x_initpay   1          -0.056600            0.491282  -0.872000  0.956000
+                                         0          -0.164680            0.569078  -0.950000  0.991000
+                                         Total      -0.146667            0.555766  -0.950000  0.991000
+                  woe_cert_4_inital      1          -0.225867            0.545900  -0.863000  0.823000
+                                         0          -0.031667            0.552398  -0.938000  0.934000
+                                         Total      -0.064033            0.553072  -0.938000  0.934000
+                  woe_certf_exp_year     1          -0.286333            0.565973  -1.000000  0.861000
+                                         0          -0.052867            0.612973  -0.982000  0.974000
+                                         Total      -0.091778            0.608649  -1.000000  0.974000
+                  woe_city               1          -0.107000            0.607006  -0.999000  0.907000
+                                         0          -0.009227            0.576147  -0.961000  0.983000
+                                         Total      -0.025522            0.579053  -0.999000  0.983000
+                  woe_sex_x_familystate  1           0.022467            0.415812  -0.752000  0.589000
+                                         0          -0.090200            0.573087  -0.967000  0.974000
+                                         Total      -0.071422            0.549596  -0.967000  0.974000
+                  woe_income_x_age       1           0.187467            0.607326  -0.856000  0.991000
+                                         0          -0.101480            0.642845  -0.999000  0.997000
+                                         Total      -0.053322            0.642921  -0.999000  0.997000
+                  woe_goods_info1        1           0.015600            0.639844  -0.997000  0.926000
+                                         0          -0.041960            0.572431  -0.872000  0.965000
+                                         Total      -0.032367            0.580789  -0.997000  0.965000
+                  woe_prod_code          1           0.195800            0.741222  -0.837000  0.971000
+                                         0          -0.034427            0.547018  -0.993000  0.965000
+                                         Total       0.003944            0.585376  -0.993000  0.971000
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                83.101                    90.776
+                                  SC                 85.601                   118.274
+                                  -2 Log L           81.101                    68.776
+
+                                  R-Square    0.1280  Max-rescaled R-Square    0.2155
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     12.3254        10      0.2639
+                                   Score                12.3876        10      0.2600
+                                   Wald                 10.1413        10      0.4282
+
+                                       Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter                   DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                 --------------------  --------  --------  --------------  ---------------  ----------
+                 Intercept                    1   -2.0017          0.3971          25.4072      <.0001
+                 woe_inner_code               1   -1.1070          0.6147           3.2427      0.0717
+                 woe_is_dd                    1    0.0719          0.5666           0.0161      0.8991
+                 woe_amount_x_initpay         1    0.0669          0.5961           0.0126      0.9107
+                 woe_cert_4_inital            1   -0.9042          0.6202           2.1254      0.1449
+                 woe_certf_exp_year           1   -0.6230          0.5673           1.2060      0.2721
+                 woe_city                     1   -0.2569          0.5656           0.2064      0.6496
+                 woe_sex_x_familystat         1    0.3259          0.5660           0.3317      0.5647
+                 woe_income_x_age             1    0.4725          0.5078           0.8657      0.3522
+                 woe_goods_info1              1    0.5251          0.5698           0.8492      0.3568
+                 woe_prod_code                1    0.2358          0.6251           0.1423      0.7060
+
+                                                  Odds Ratio Estimates                      
+
+                                                                  95% Wald Confidence Limits
+                            Effect                Point Estimate                            
+                            --------------------  --------------  ------------  ------------
+                            woe_inner_code                 0.331         0.099         1.103
+                            woe_is_dd                      1.075         0.354         3.262
+                            woe_amount_x_initpay           1.069         0.332         3.439
+                            woe_cert_4_inital              0.405         0.120         1.365
+                            woe_certf_exp_year             0.536         0.176         1.631
+                            woe_city                       0.773         0.255         2.343
+                            woe_sex_x_familystat           1.385         0.457         4.200
+                            woe_income_x_age               1.604         0.593         4.339
+                            woe_goods_info1                1.691         0.553         5.165
+                            woe_prod_code                  1.266         0.372         4.310
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      77.3  Somers' D     0.547
+                             Percent Discordant      22.7  Gamma         0.547
+                             Percent Tied             0.0  Tau-a         0.154
+                             Pairs                   1125  c             0.773
+
+                                   Parameter Estimates and Wald Confidence Intervals  
+
+                                                                 95% Confidence Limits
+                                 Parameter             Estimate                       
+                                 --------------------  --------  ----------  ---------
+                                 Intercept              -2.0017     -2.7801    -1.2234
+                                 woe_inner_code         -1.1070     -2.3119     0.0979
+                                 woe_is_dd               0.0719     -1.0387     1.1824
+                                 woe_amount_x_initpay    0.0669     -1.1015     1.2353
+                                 woe_cert_4_inital      -0.9042     -2.1198     0.3114
+                                 woe_certf_exp_year     -0.6230     -1.7350     0.4889
+                                 woe_city               -0.2569     -1.3655     0.8516
+                                 woe_sex_x_familystat    0.3259     -0.7833     1.4352
+                                 woe_income_x_age        0.4725     -0.5228     1.4677
+                                 woe_goods_info1         0.5251     -0.5917     1.6419
+                                 woe_prod_code           0.2358     -0.9893     1.4609
+
+                                  Odds Ratio Estimates and Wald Confidence Intervals       
+
+                                                                      95% Confidence Limits
+                            Effect                    Unit  Estimate                       
+                            --------------------  --------  --------  ----------  ---------
+                            woe_inner_code          1.0000     0.331       0.099      1.103
+                            woe_is_dd               1.0000     1.075       0.354      3.262
+                            woe_amount_x_initpay    1.0000     1.069       0.332      3.439
+                            woe_cert_4_inital       1.0000     0.405       0.120      1.365
+                            woe_certf_exp_year      1.0000     0.536       0.176      1.631
+                            woe_city                1.0000     0.773       0.255      2.343
+                            woe_sex_x_familystat    1.0000     1.385       0.457      4.200
+                            woe_income_x_age        1.0000     1.604       0.593      4.339
+                            woe_goods_info1         1.0000     1.691       0.553      5.165
+                            woe_prod_code           1.0000     1.266       0.372      4.310
+

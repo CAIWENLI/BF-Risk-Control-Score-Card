@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_stratified_train_test_split",
+  "source_file": "抽样结果.sas",
+  "source_blob_sha": "9f5b4f3d23a33eda2151ab43bf3440d5d084190d",
+  "source_commit": "cbc977a90cfc2b023d48a22432085071321a826f",
+  "notes": "PROC SORT / SURVEYSELECT stratified 70% sample plus merge-based holdout (lines 13-27), on a mock chlg2.jn_challenger2_pre table."
+}

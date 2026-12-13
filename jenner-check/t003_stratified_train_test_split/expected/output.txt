@@ -1,0 +1,13 @@
+                                                   The Jenner System               06:59 Sunday, December 13, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+                                        Strata Variable   def_fpd30             
+
+                                      Input Data Set         JN_CHALLENGER2_PRE  
+                                      Random Number Seed     20200102            
+                                      Stratum Sampling Rate  0.7                 
+                                      Number of Strata       2                   
+                                      Total Sample Size      57                  
+                                      Output Data Set        JN_CHALLENGER2_TRAIN

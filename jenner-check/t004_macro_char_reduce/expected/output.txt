@@ -1,0 +1,16 @@
+                                                   The Jenner System               06:59 Sunday, December 13, 2026     1
+
+
+                                Cluster Dendrogram
+
+Beijing   X                                                            X
+          X------------------------------------------------------------X
+Shanghai  X                                                            |
+                                                                       |
+Chengdu   .------X                                                     |
+                 X-----------------------------------------------------X
+Wuhan     .------X                                                     X
+
+          |    .    |    .    |    .    |    .    |    .    |    .    ||
+          0.9000                                                       0
+                                  Merge Distance                        

@@ -1,0 +1,120 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-in for the chlg2 library: WOE-transformed features and a 0/1 target */
+5          libname chlg2 '.';
+NOTE: Library CHLG2 assigned path=..
+6
+7          %macro mk(ds, n, offset);
+8          data &ds;
+9            seed = 777 + &offset;
+10           do i = 1 to &n;
+11             contract_no = i + &offset;
+12             array w{10} woe_inner_code woe_is_dd woe_amount_x_initpay woe_cert_4_inital woe_certf_exp_year
+13                         woe_city woe_sex_x_familystate woe_income_x_age woe_goods_info1 woe_prod_code;
+14             do j = 1 to 10;
+15               seed = mod(seed * 1103515245 + 12345, 2147483648);
+16               w{j} = round((mod(floor(seed/65536), 2001) - 1000) / 1000, 0.001);
+17             end;
+18             seed = mod(seed * 1103515245 + 12345, 2147483648);
+19             u = mod(floor(seed/65536), 1000) / 1000;
+20             def_fpd30 = (u < 0.25 + 0.2*woe_amount_x_initpay + 0.1*woe_income_x_age);
+21             output;
+22           end;
+23           drop i j seed u;
+24         run;
+25         %mend;
+26         %mk(chlg2.jn_chlg2_train_v3, 90, 0);
+
+NOTE: The data set CHLG2.JN_CHLG2_TRAIN_V3 has 90 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         %mk(chlg2.jn_chlg2_test_v3, 40, 1000);
+
+NOTE: The data set CHLG2.JN_CHLG2_TEST_V3 has 40 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         %mk(chlg2.jn_chlg2_outofvalid_v3, 40, 2000);
+
+NOTE: The data set CHLG2.JN_CHLG2_OUTOFVALID_V3 has 40 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30
+31         proc logistic data= chlg2.jn_chlg2_train_v3 outmodel = Chlg2.final_model_v3 descending simple ;
+32         model DEF_FPD30=
+33          woe_INNER_CODE
+34          woe_IS_DD
+35          woe_AMOUNT_X_INITPAY
+36          woe_CERT_4_INITAL
+37          woe_CERTF_EXP_YEAR
+38          woe_CITY
+39          woe_SEX_X_FAMILYSTATE
+40          woe_INCOME_X_AGE
+41         /* GOODS_INFO*/
+42          woe_GOODS_INFO1
+43          woe_PROD_CODE
+44         / rsq cl rl selection=none;
+45         output out=Chlg2.model_result_v3 pred=predvar;
+46         ods output close ;
+47         ods output ParameterEstimates=Chlg2.model_coef_v3;
+48         run;
+NOTE: The data set CHLG2.MODEL_RESULT_V3 has 90 observations and 14 variables.
+NOTE: The data set CHLG2.FINAL_MODEL_V3 has 142 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+49
+50
+51
+52         /*������Լ���ѵ������������ķ���*/
+53         proc logistic inmodel=chlg2.final_model_v3;
+54         		score data=chlg2.jn_chlg2_train_v3 out=train_v3_score;
+55         	run;
+NOTE: The data set WORK.TRAIN_V3_SCORE has 90 observations and 16 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=chlg2.final_model_v3 without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57
+58         proc logistic inmodel=chlg2.final_model_v3;
+59         		score data=chlg2.jn_chlg2_test_v3 out=valid_v3_score;
+60         	run;
+NOTE: The data set WORK.VALID_V3_SCORE has 40 observations and 16 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=chlg2.final_model_v3 without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62
+63         proc logistic inmodel=chlg2.final_model_v3;
+64         		score data=chlg2.jn_chlg2_outofvalid_v3 out=outofvalid_v3_score;
+65         	run;
+NOTE: The data set WORK.OUTOFVALID_V3_SCORE has 40 observations and 16 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=chlg2.final_model_v3 without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67
+68
+69         /*�ŵ�work��ͷ*/

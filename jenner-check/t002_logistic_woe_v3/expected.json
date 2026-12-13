@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-13T06:59:34.456461Z",
+  "_captured_run_id": "r_ea7d924894c84788964b544f78049d65",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CHLG2.JN_CHLG2_TRAIN_V3 has 90 observations and 12 variables.",
+    "NOTE: The data set CHLG2.JN_CHLG2_TEST_V3 has 40 observations and 12 variables.",
+    "NOTE: The data set CHLG2.JN_CHLG2_OUTOFVALID_V3 has 40 observations and 12 variables.",
+    "NOTE: The data set CHLG2.MODEL_RESULT_V3 has 90 observations and 14 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

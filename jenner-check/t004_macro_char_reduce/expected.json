@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-13T06:59:36.770684Z",
+  "_captured_run_id": "r_3c30e1325da64f27b0f124275b8776c8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WILSON.SCO_CHAR_PRE_CLUS has 96 observations and 3 variables.",
+    "NOTE: The data set WORK.LEVEL has 4 observations and 4 variables.",
+    "NOTE: The data set WORK.CUTOFF has 3 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
