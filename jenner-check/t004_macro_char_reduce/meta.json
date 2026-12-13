@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_char_reduce",
+  "source_file": "文本变量聚类分组.sas",
+  "source_blob_sha": "fdabf81ec38f3d1845e0be4f0ed3ee63913ec17e",
+  "source_commit": "cbc977a90cfc2b023d48a22432085071321a826f",
+  "notes": "Body of the char_reduce macro (lines 206-275: PROC MEANS, CLUSTER ward, FREQ chisq, cutoff, TREE) run with the macro arguments set as global %lets, on a mock CITY table."
+}

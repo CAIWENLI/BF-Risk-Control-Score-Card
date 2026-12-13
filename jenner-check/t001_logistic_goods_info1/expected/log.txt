@@ -1,0 +1,102 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock stand-in for the chlg2 library: coded categorical features and a 0/1 target */
+5          libname chlg2 '.';
+NOTE: Library CHLG2 assigned path=..
+6
+7          %macro mk(ds, n, offset);
+8          data &ds;
+9            seed = 12345 + &offset;
+10           do i = 1 to &n;
+11             contract_no = i + &offset;
+12             seed = mod(seed * 1103515245 + 12345, 2147483648); inner_code        = mod(floor(seed/65536), 2);
+13             seed = mod(seed * 1103515245 + 12345, 2147483648); is_dd             = mod(floor(seed/65536), 2);
+14             seed = mod(seed * 1103515245 + 12345, 2147483648); amount_x_initpay  = mod(floor(seed/65536), 3) + 1;
+15             seed = mod(seed * 1103515245 + 12345, 2147483648); cert_4_inital     = mod(floor(seed/65536), 3) + 1;
+16             seed = mod(seed * 1103515245 + 12345, 2147483648); certf_exp_year    = mod(floor(seed/65536), 3) + 1;
+17             seed = mod(seed * 1103515245 + 12345, 2147483648); city              = mod(floor(seed/65536), 3) + 1;
+18             seed = mod(seed * 1103515245 + 12345, 2147483648); sex_x_familystate = mod(floor(seed/65536), 3) + 1;
+19             seed = mod(seed * 1103515245 + 12345, 2147483648); income_x_age      = mod(floor(seed/65536), 3) + 1;
+20             seed = mod(seed * 1103515245 + 12345, 2147483648); goods_info1       = mod(floor(seed/65536), 3) + 1;
+21             seed = mod(seed * 1103515245 + 12345, 2147483648); prod_code         = mod(floor(seed/65536), 4) + 1;
+22             seed = mod(seed * 1103515245 + 12345, 2147483648); u = mod(floor(seed/65536), 100);
+23             def_fpd30 = (u < 15 + 15*(amount_x_initpay = 3) + 10*(income_x_age = 1));
+24             output;
+25           end;
+26           drop i seed u;
+27         run;
+28         %mend;
+29         %mk(chlg2.jn_chlg2_train, 90, 0);
+
+NOTE: The data set CHLG2.JN_CHLG2_TRAIN has 90 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         %mk(chlg2.jn_chlg2_test, 40, 1000);
+
+NOTE: The data set CHLG2.JN_CHLG2_TEST has 40 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31         %mk(chlg2.jn_chlg2_outofvalid, 40, 2000);
+
+NOTE: The data set CHLG2.JN_CHLG2_OUTOFVALID has 40 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33
+34         /*ѵ�����Ͳ��Լ�*/
+35         /*
+36         chlg2.jn_chlg2_train
+37
+38         chlg2.jn_chlg2_test
+39
+40         chlg2.jn_chlg2_outofvalid
+41         */
+42
+43         proc logistic data= chlg2.jn_chlg2_train outmodel = Chlg2.final_model1 descending simple ;
+44         class 	 INNER_CODE
+45         		 IS_DD
+46         		 AMOUNT_X_INITPAY
+47         		 CERT_4_INITAL
+48         		 CERTF_EXP_YEAR
+49         		 CITY
+50         		 SEX_X_FAMILYSTATE
+51         		 INCOME_X_AGE
+52         /*		 GOODS_INFO*/
+53         		 GOODS_INFO1
+54         		 PROD_CODE
+55         		/param = reference;
+56         model DEF_FPD30=
+57          INNER_CODE
+58          IS_DD
+59          AMOUNT_X_INITPAY
+60          CERT_4_INITAL
+61          CERTF_EXP_YEAR
+62          CITY
+63          SEX_X_FAMILYSTATE
+64          INCOME_X_AGE
+65         /* GOODS_INFO*/
+66          GOODS_INFO1
+67          PROD_CODE
+68         / rsq cl rl selection=none;
+69         output out=Chlg2.model_result1 pred=predvar;
+70         ods output close ;
+71         ods output ParameterEstimates=Chlg2.model_coef1;
+72         run;
+NOTE: The data set CHLG2.MODEL_RESULT1 has 90 observations and 14 variables.
+NOTE: The data set CHLG2.FINAL_MODEL1 has 1270 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.17 seconds
+      
+
